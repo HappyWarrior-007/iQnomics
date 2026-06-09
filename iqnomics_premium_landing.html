@@ -1,0 +1,456 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.page{background:#f4f7f5;font-family:var(--font-sans)}
+
+.nav{background:#fff;border-bottom:1.5px solid #c2e8d6;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:9px}
+.brand-icon{width:32px;height:32px;background:#1D9E75;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.brand-name{font-size:17px;font-weight:500;letter-spacing:-0.4px;color:#04342C}
+.brand-name em{color:#1D9E75;font-style:normal}
+.nav-links{display:flex;gap:1.75rem;font-size:13px;color:#3a5a4a}
+.nav-links a{color:inherit;text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:#085041}
+.nav-pill{font-size:12px;font-weight:500;padding:7px 18px;border-radius:999px;background:#1D9E75;color:#fff;border:none;cursor:pointer;letter-spacing:0.1px}
+.nav-pill:hover{background:#0F6E56}
+
+.hero-wrap{padding:4rem 2rem 3rem;text-align:center;position:relative;overflow:hidden}
+.hero-bg-ring{position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:560px;height:560px;border-radius:50%;border:1.5px solid #c2e8d6;pointer-events:none;opacity:0.5}
+.hero-bg-ring2{position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:400px;height:400px;border-radius:50%;border:1.5px solid #9FE1CB;pointer-events:none;opacity:0.35}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:500;letter-spacing:1.4px;text-transform:uppercase;color:#0F6E56;background:#E1F5EE;border:1.5px solid #9FE1CB;border-radius:999px;padding:5px 14px;margin-bottom:1.5rem}
+.hero-h1{font-size:52px;font-weight:500;line-height:1.1;letter-spacing:-1.5px;color:#04342C;margin-bottom:1.25rem}
+.hero-h1 .accent{color:#1D9E75}
+.hero-h1 .light{color:#5DCAA5}
+.hero-sub{font-size:16px;color:#3a5a4a;line-height:1.7;max-width:460px;margin:0 auto 2.25rem}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.btn-main{padding:12px 28px;border-radius:999px;background:#1D9E75;color:#fff;border:none;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px;letter-spacing:0.1px}
+.btn-main:hover{background:#0F6E56}
+.btn-sec{padding:12px 28px;border-radius:999px;border:1.5px solid #9FE1CB;background:#fff;color:#0F6E56;font-size:14px;font-weight:500;cursor:pointer}
+.btn-sec:hover{background:#E1F5EE}
+
+.trust-strip{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:0}
+.trust-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#5F5E5A}
+.trust-item i{font-size:15px;color:#1D9E75}
+
+.dna-section{background:#fff;border-top:1.5px solid #c2e8d6;border-bottom:1.5px solid #c2e8d6;padding:2rem;overflow:hidden}
+
+.section{padding:3rem 2rem}
+.section-inner{max-width:860px;margin:0 auto}
+.section-eyebrow{font-size:11px;font-weight:500;letter-spacing:1.4px;text-transform:uppercase;color:#1D9E75;margin-bottom:0.5rem}
+.section-h2{font-size:30px;font-weight:500;letter-spacing:-0.5px;color:#04342C;margin-bottom:0.6rem;line-height:1.2}
+.section-desc{font-size:15px;color:#3a5a4a;line-height:1.65;max-width:500px}
+
+.steps-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:2.5rem;position:relative}
+.steps-timeline::before{content:'';position:absolute;top:28px;left:12.5%;right:12.5%;height:1.5px;background:#c2e8d6;z-index:0}
+.step-item{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 0.75rem;position:relative;z-index:1}
+.step-circle{width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid #1D9E75;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;flex-shrink:0}
+.step-circle i{font-size:22px;color:#1D9E75}
+.step-num-badge{position:absolute;top:-6px;right:calc(50% - 36px);background:#1D9E75;color:#fff;font-size:10px;font-weight:500;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.step-item h3{font-size:13px;font-weight:500;color:#04342C;margin-bottom:0.35rem;line-height:1.3}
+.step-item p{font-size:11px;color:#3a5a4a;line-height:1.5}
+
+.capabilities-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:2.5rem}
+.cap-card{background:#fff;border:1.5px solid #c2e8d6;border-radius:16px;padding:1.5rem;position:relative;overflow:hidden}
+.cap-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:#1D9E75;border-radius:16px 16px 0 0}
+.cap-card.muted::before{background:#c2e8d6}
+.cap-icon-row{display:flex;align-items:center;gap:10px;margin-bottom:1rem}
+.cap-icon{width:38px;height:38px;border-radius:10px;background:#E1F5EE;border:1.5px solid #9FE1CB;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cap-icon i{font-size:19px;color:#0F6E56}
+.cap-label{font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:#5DCAA5}
+.cap-card h3{font-size:15px;font-weight:500;color:#04342C;margin-bottom:0.5rem}
+.cap-card p{font-size:13px;color:#3a5a4a;line-height:1.6}
+.cap-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:1rem}
+.cap-tag{font-size:11px;padding:3px 9px;border-radius:999px;background:#E1F5EE;color:#085041;border:1px solid #9FE1CB;font-weight:500}
+
+.report-section{background:#fff;border-top:1.5px solid #c2e8d6;border-bottom:1.5px solid #c2e8d6;padding:3rem 2rem}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:2.5rem}
+.report-card{border-radius:16px;overflow:hidden;border:1.5px solid #c2e8d6}
+.rcard-top{padding:1rem 1.25rem;display:flex;align-items:center;gap:8px;border-bottom:1.5px solid #c2e8d6}
+.rcard-top.clinical-bg{background:#f0f5fb}
+.rcard-top.patient-bg{background:#E1F5EE}
+.rbadge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:999px}
+.rbadge.clinical{background:#dceeff;color:#185FA5;border:1px solid #85B7EB}
+.rbadge.patient{background:#9FE1CB;color:#085041;border:1px solid #5DCAA5}
+.rcard-body{background:#fff;padding:1rem 1.25rem}
+.rrow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #e8f4ee}
+.rrow:last-child{border-bottom:none}
+.rlabel{font-size:12px;color:#3a5a4a}
+.rval{font-size:12px;font-weight:500;color:#04342C;text-align:right;max-width:56%}
+.rpill{font-size:11px;padding:3px 9px;border-radius:999px;font-weight:500}
+.rp-amber{background:#FAEEDA;color:#633806;border:1px solid #FAC775}
+.rp-red{background:#FCEBEB;color:#A32D2D;border:1px solid #F7C1C1}
+.rp-green{background:#E1F5EE;color:#085041;border:1px solid #9FE1CB}
+
+.disclaimer-bar{display:flex;gap:12px;align-items:flex-start;background:#f4f7f5;border:1.5px solid #c2e8d6;border-radius:12px;padding:1rem 1.25rem;margin-top:1.25rem}
+.disclaimer-bar i{font-size:17px;color:#1D9E75;flex-shrink:0;margin-top:1px}
+.disclaimer-bar p{font-size:12px;color:#3a5a4a;line-height:1.6}
+
+.stats-band{padding:2.5rem 2rem;background:#085041}
+.stats-inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;text-align:center}
+.stat-val{font-size:36px;font-weight:500;color:#E1F5EE;letter-spacing:-1px;margin-bottom:0.3rem}
+.stat-label{font-size:13px;color:#9FE1CB}
+
+.audience-section{padding:3rem 2rem;background:#f4f7f5}
+.aud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:2.5rem}
+.aud-card{background:#fff;border:1.5px solid #c2e8d6;border-radius:16px;padding:1.5rem}
+.aud-icon-wrap{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;border:1.5px solid}
+.aud-card h3{font-size:14px;font-weight:500;color:#04342C;margin-bottom:0.4rem}
+.aud-card p{font-size:12px;color:#3a5a4a;line-height:1.6}
+.aud-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#1D9E75;margin-top:0.75rem;cursor:pointer;font-weight:500}
+.aud-link i{font-size:13px}
+
+.science-strip{background:#fff;border-top:1.5px solid #c2e8d6;border-bottom:1.5px solid #c2e8d6;padding:1.75rem 2rem}
+.sci-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.sci-left{font-size:13px;color:#3a5a4a;line-height:1.6;max-width:420px}
+.sci-left strong{color:#04342C;font-weight:500}
+.sci-sources{display:flex;gap:10px;flex-wrap:wrap}
+.sci-badge{font-size:12px;padding:5px 14px;border-radius:999px;border:1.5px solid #c2e8d6;background:#f4f7f5;color:#0F6E56;font-weight:500}
+
+.cta-section{padding:3.5rem 2rem}
+.cta-card{max-width:860px;margin:0 auto;background:#04342C;border-radius:20px;padding:3.5rem 3rem;text-align:center;position:relative;overflow:hidden}
+.cta-ring{position:absolute;bottom:-100px;right:-100px;width:300px;height:300px;border-radius:50%;border:1.5px solid #085041;pointer-events:none}
+.cta-ring2{position:absolute;top:-80px;left:-80px;width:240px;height:240px;border-radius:50%;border:1.5px solid #085041;pointer-events:none}
+.cta-card h2{font-size:32px;font-weight:500;color:#E1F5EE;letter-spacing:-0.5px;margin-bottom:0.75rem;position:relative}
+.cta-card p{font-size:15px;color:#9FE1CB;margin-bottom:2rem;line-height:1.65;position:relative}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+.btn-cta-primary{padding:12px 28px;border-radius:999px;background:#1D9E75;color:#fff;border:none;font-size:14px;font-weight:500;cursor:pointer}
+.btn-cta-primary:hover{background:#5DCAA5;color:#04342C}
+.btn-cta-ghost{padding:12px 28px;border-radius:999px;border:1.5px solid #5DCAA5;background:transparent;color:#9FE1CB;font-size:14px;font-weight:500;cursor:pointer}
+.btn-cta-ghost:hover{background:rgba(93,202,165,0.1)}
+.input-row{display:flex;gap:8px;justify-content:center;margin-bottom:1.5rem;flex-wrap:wrap;position:relative}
+.email-input{padding:11px 18px;border-radius:999px;border:1.5px solid #5DCAA5;background:rgba(255,255,255,0.07);color:#E1F5EE;font-size:14px;width:260px;outline:none}
+.email-input::placeholder{color:#5DCAA5}
+.email-input:focus{border-color:#9FE1CB;background:rgba(255,255,255,0.1)}
+
+.footer{background:#fff;border-top:1.5px solid #c2e8d6;padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-brand{display:flex;align-items:center;gap:8px;font-size:13px;color:#3a5a4a}
+.footer-brand-icon{width:24px;height:24px;background:#1D9E75;border-radius:7px;display:flex;align-items:center;justify-content:center}
+.footer-links{display:flex;gap:1.25rem}
+.footer-links a{font-size:12px;color:#3a5a4a;text-decoration:none}
+.footer-links a:hover{color:#0F6E56}
+.footer-copy{font-size:12px;color:#9FE1CB}
+
+@media(max-width:600px){
+  .hero-h1{font-size:34px}
+  .capabilities-grid,.report-grid,.aud-grid,.stats-inner{grid-template-columns:1fr}
+  .steps-timeline{grid-template-columns:1fr 1fr;gap:1.5rem}
+  .steps-timeline::before{display:none}
+  .nav-links{display:none}
+}
+</style>
+
+<div class="page">
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">iQnomics — AI-powered pharmacogenomics and nutrigenomics platform landing page</h2>
+
+<nav class="nav">
+  <div class="brand">
+    <div class="brand-icon"><i class="ti ti-dna-2" style="color:#fff;font-size:16px" aria-hidden="true"></i></div>
+    <div class="brand-name">i<em>Q</em>nomics</div>
+  </div>
+  <div class="nav-links">
+    <a href="#">How it works</a>
+    <a href="#">Reports</a>
+    <a href="#">For clinicians</a>
+    <a href="#">Science</a>
+  </div>
+  <button class="nav-pill">Get early access</button>
+</nav>
+
+<div class="hero-wrap">
+  <div class="hero-bg-ring"></div>
+  <div class="hero-bg-ring2"></div>
+  <div class="eyebrow">
+    <i class="ti ti-sparkles" aria-hidden="true" style="font-size:13px"></i>
+    Pharmacogenomics &amp; Nutrigenomics AI
+  </div>
+  <h1 class="hero-h1">
+    Your genes.<br>
+    <span class="accent">Smarter medicine.</span><br>
+    <span class="light">Better nutrition.</span>
+  </h1>
+  <p class="hero-sub">iQnomics translates your DNA into clear, personalised guidance — how medications will work for you, and how your body responds to food.</p>
+  <div class="hero-ctas">
+    <button class="btn-main">Upload my report <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    <button class="btn-sec" onclick="sendPrompt('Show me a sample iQnomics pharmacogenomics report')">See sample report ↗</button>
+  </div>
+  <div class="trust-strip">
+    <div class="trust-item"><i class="ti ti-shield-check" aria-hidden="true"></i><span>PharmGKB-grounded</span></div>
+    <div class="trust-item"><i class="ti ti-lock" aria-hidden="true"></i><span>HIPAA-aligned storage</span></div>
+    <div class="trust-item"><i class="ti ti-certificate" aria-hidden="true"></i><span>Decision-support grade</span></div>
+    <div class="trust-item"><i class="ti ti-file-description" aria-hidden="true"></i><span>Dual-mode reports</span></div>
+  </div>
+</div>
+
+<div class="dna-section">
+  <svg viewBox="0 0 680 100" width="100%" role="img" aria-label="Animated DNA strand with gene markers CYP2D6, SLCO1B1 and MTHFR">
+    <title>iQnomics gene analysis visualization</title>
+    <desc>A stylized double helix DNA strand with key pharmacogenomics gene markers highlighted</desc>
+    <path d="M0,50 C55,16 110,84 165,50 C220,16 275,84 330,50 C385,16 440,84 495,50 C550,16 610,84 680,50" stroke="#1D9E75" stroke-width="2" fill="none" opacity="0.55"/>
+    <path d="M0,50 C55,84 110,16 165,50 C220,84 275,16 330,50 C385,84 440,16 495,50 C550,84 610,16 680,50" stroke="#5DCAA5" stroke-width="2" fill="none" opacity="0.55"/>
+    <line x1="55" y1="29" x2="55" y2="71" stroke="#9FE1CB" stroke-width="1.5"/>
+    <line x1="110" y1="67" x2="110" y2="33" stroke="#9FE1CB" stroke-width="1.5"/>
+    <line x1="220" y1="29" x2="220" y2="71" stroke="#9FE1CB" stroke-width="1.5"/>
+    <line x1="275" y1="67" x2="275" y2="33" stroke="#9FE1CB" stroke-width="1.5"/>
+    <line x1="385" y1="29" x2="385" y2="71" stroke="#9FE1CB" stroke-width="1.5"/>
+    <line x1="440" y1="67" x2="440" y2="33" stroke="#9FE1CB" stroke-width="1.5"/>
+    <line x1="570" y1="30" x2="570" y2="70" stroke="#9FE1CB" stroke-width="1.5"/>
+    <circle cx="55" cy="29" r="4.5" fill="#1D9E75"/>
+    <circle cx="55" cy="71" r="4.5" fill="#5DCAA5"/>
+    <circle cx="110" cy="67" r="4.5" fill="#1D9E75"/>
+    <circle cx="110" cy="33" r="4.5" fill="#5DCAA5"/>
+    <circle cx="220" cy="29" r="4.5" fill="#1D9E75"/>
+    <circle cx="220" cy="71" r="4.5" fill="#5DCAA5"/>
+    <circle cx="275" cy="67" r="4.5" fill="#1D9E75"/>
+    <circle cx="275" cy="33" r="4.5" fill="#5DCAA5"/>
+    <circle cx="385" cy="29" r="4.5" fill="#1D9E75"/>
+    <circle cx="385" cy="71" r="4.5" fill="#5DCAA5"/>
+    <circle cx="440" cy="67" r="4.5" fill="#1D9E75"/>
+    <circle cx="440" cy="33" r="4.5" fill="#5DCAA5"/>
+    <circle cx="570" cy="30" r="4.5" fill="#1D9E75"/>
+    <circle cx="570" cy="70" r="4.5" fill="#5DCAA5"/>
+    <rect x="136" y="38" width="72" height="24" rx="12" fill="#1D9E75"/>
+    <text x="172" y="54" text-anchor="middle" font-size="11" font-weight="500" fill="#E1F5EE" class="th">CYP2D6</text>
+    <rect x="306" y="38" width="72" height="24" rx="12" fill="#085041"/>
+    <text x="342" y="54" text-anchor="middle" font-size="11" font-weight="500" fill="#9FE1CB" class="th">SLCO1B1</text>
+    <rect x="468" y="38" width="60" height="24" rx="12" fill="#1D9E75"/>
+    <text x="498" y="54" text-anchor="middle" font-size="11" font-weight="500" fill="#E1F5EE" class="th">MTHFR</text>
+    <text x="172" y="28" text-anchor="middle" font-size="10" fill="#0F6E56" class="ts">Metaboliser</text>
+    <text x="342" y="28" text-anchor="middle" font-size="10" fill="#0F6E56" class="ts">Statin response</text>
+    <text x="498" y="28" text-anchor="middle" font-size="10" fill="#0F6E56" class="ts">Folate pathway</text>
+  </svg>
+</div>
+
+<div class="stats-band">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-val">250+</div>
+      <div class="stat-label">Gene–drug relationships mapped</div>
+    </div>
+    <div>
+      <div class="stat-val">2</div>
+      <div class="stat-label">Report formats — clinical &amp; patient</div>
+    </div>
+    <div>
+      <div class="stat-val">&lt;3 min</div>
+      <div class="stat-label">From upload to personalised report</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-inner">
+    <div class="section-eyebrow">How it works</div>
+    <div class="section-h2">From DNA to clarity in four steps</div>
+    <p class="section-desc">Upload once. Our AI handles the science — you get a report your doctor can act on and one you can actually read.</p>
+    <div class="steps-timeline">
+      <div class="step-item">
+        <div style="position:relative">
+          <div class="step-circle"><i class="ti ti-upload" aria-hidden="true"></i></div>
+          <div class="step-num-badge">1</div>
+        </div>
+        <h3>Upload data</h3>
+        <p>DNA report, medication list, and diet context in any standard PGx or SNP format</p>
+      </div>
+      <div class="step-item">
+        <div style="position:relative">
+          <div class="step-circle"><i class="ti ti-cpu" aria-hidden="true"></i></div>
+          <div class="step-num-badge">2</div>
+        </div>
+        <h3>AI extracts variants</h3>
+        <p>Gene markers, metaboliser status, and drug-gene pairs are identified and structured</p>
+      </div>
+      <div class="step-item">
+        <div style="position:relative">
+          <div class="step-circle"><i class="ti ti-database" aria-hidden="true"></i></div>
+          <div class="step-num-badge">3</div>
+        </div>
+        <h3>Knowledge matching</h3>
+        <p>Cross-referenced against PharmGKB and curated nutrigenomic evidence bases</p>
+      </div>
+      <div class="step-item">
+        <div style="position:relative">
+          <div class="step-circle"><i class="ti ti-file-certificate" aria-hidden="true"></i></div>
+          <div class="step-num-badge">4</div>
+        </div>
+        <h3>Two reports generated</h3>
+        <p>A clinical summary for your physician and a plain-English version for you</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="background:#fff;border-top:1.5px solid #c2e8d6;border-bottom:1.5px solid #c2e8d6;padding:3rem 2rem">
+  <div class="section-inner">
+    <div class="section-eyebrow">Core capabilities</div>
+    <div class="section-h2">Two sciences. One platform.</div>
+    <p class="section-desc">iQnomics brings together pharmacogenomics and nutrigenomics into a single, coherent intelligence layer.</p>
+    <div class="capabilities-grid">
+      <div class="cap-card">
+        <div class="cap-icon-row">
+          <div class="cap-icon"><i class="ti ti-pill" aria-hidden="true"></i></div>
+          <div class="cap-label">Pharmacogenomics</div>
+        </div>
+        <h3>How your genes shape drug response</h3>
+        <p>Understand metaboliser status, predict adverse reactions, and identify which medications may need dose adjustments — all from your genetic profile.</p>
+        <div class="cap-tags">
+          <span class="cap-tag">Metaboliser phenotype</span>
+          <span class="cap-tag">Dosage guidance</span>
+          <span class="cap-tag">Adverse reaction risk</span>
+          <span class="cap-tag">Drug efficacy</span>
+        </div>
+      </div>
+      <div class="cap-card muted">
+        <div class="cap-icon-row">
+          <div class="cap-icon"><i class="ti ti-salad" aria-hidden="true"></i></div>
+          <div class="cap-label">Nutrigenomics</div>
+        </div>
+        <h3>How your genes shape nutrition needs</h3>
+        <p>Discover which nutrients your body processes differently, which foods to prioritise, and how genetic variation affects your dietary requirements.</p>
+        <div class="cap-tags">
+          <span class="cap-tag">Folate metabolism</span>
+          <span class="cap-tag">Lactose tolerance</span>
+          <span class="cap-tag">Omega-3 response</span>
+          <span class="cap-tag">Caffeine sensitivity</span>
+        </div>
+      </div>
+      <div class="cap-card muted">
+        <div class="cap-icon-row">
+          <div class="cap-icon"><i class="ti ti-report-analytics" aria-hidden="true"></i></div>
+          <div class="cap-label">Dual-mode reports</div>
+        </div>
+        <h3>One dataset, two audiences</h3>
+        <p>The clinical report speaks to your physician with full variant detail. The patient report explains what it means for you — clearly, honestly, and without alarm.</p>
+        <div class="cap-tags">
+          <span class="cap-tag">PDF download</span>
+          <span class="cap-tag">Shareable link</span>
+          <span class="cap-tag">Clinic-ready format</span>
+        </div>
+      </div>
+      <div class="cap-card muted">
+        <div class="cap-icon-row">
+          <div class="cap-icon"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
+          <div class="cap-label">Evidence-grounded</div>
+        </div>
+        <h3>Built on public science, not assumptions</h3>
+        <p>Every recommendation traces back to peer-reviewed pharmacogenomics evidence. iQnomics surfaces the data — your physician makes the clinical call.</p>
+        <div class="cap-tags">
+          <span class="cap-tag">PharmGKB</span>
+          <span class="cap-tag">CPIC guidelines</span>
+          <span class="cap-tag">Decision-support only</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="report-section">
+  <div class="section-inner">
+    <div class="section-eyebrow">Sample output</div>
+    <div class="section-h2">What your report reveals</div>
+    <p class="section-desc">The same genomic data — rendered two ways. One for your clinician's chart, one for your peace of mind.</p>
+    <div class="report-grid">
+      <div class="report-card">
+        <div class="rcard-top clinical-bg">
+          <i class="ti ti-stethoscope" aria-hidden="true" style="font-size:16px;color:#185FA5"></i>
+          <span class="rbadge clinical">Clinical report</span>
+        </div>
+        <div class="rcard-body">
+          <div class="rrow"><span class="rlabel">Gene variant</span><span class="rval">CYP2D6 *4/*4</span></div>
+          <div class="rrow"><span class="rlabel">Phenotype</span><span class="rval"><span class="rpill rp-amber">Poor metaboliser</span></span></div>
+          <div class="rrow"><span class="rlabel">Codeine</span><span class="rval"><span class="rpill rp-red">Contraindicated</span></span></div>
+          <div class="rrow"><span class="rlabel">Fluoxetine</span><span class="rval"><span class="rpill rp-amber">Reduce starting dose</span></span></div>
+          <div class="rrow"><span class="rlabel">MTHFR C677T</span><span class="rval"><span class="rpill rp-amber">Heterozygous carrier</span></span></div>
+          <div class="rrow"><span class="rlabel">Folate activity</span><span class="rval">~40% reduced</span></div>
+        </div>
+      </div>
+      <div class="report-card">
+        <div class="rcard-top patient-bg">
+          <i class="ti ti-user-heart" aria-hidden="true" style="font-size:16px;color:#085041"></i>
+          <span class="rbadge patient">Patient report</span>
+        </div>
+        <div class="rcard-body">
+          <div class="rrow"><span class="rlabel">What this means</span><span class="rval" style="font-size:12px;color:#3a5a4a">Your body processes certain medicines more slowly than average</span></div>
+          <div class="rrow"><span class="rlabel">Pain medication</span><span class="rval" style="font-size:12px;color:#3a5a4a">Codeine is unlikely to work safely — ask about alternatives</span></div>
+          <div class="rrow"><span class="rlabel">Antidepressants</span><span class="rval" style="font-size:12px;color:#3a5a4a">A lower starting dose is likely better for you</span></div>
+          <div class="rrow"><span class="rlabel">Nutrition tip</span><span class="rval" style="font-size:12px;color:#3a5a4a">More leafy greens and folate-rich foods may help you</span></div>
+          <div class="rrow"><span class="rlabel">Your next step</span><span class="rval"><span class="rpill rp-green">Share with your doctor</span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="disclaimer-bar">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      <p>iQnomics is a decision-support tool. All reports should be reviewed with a qualified physician. This platform does not prescribe medication, diagnose conditions, or replace clinical judgement.</p>
+    </div>
+  </div>
+</div>
+
+<div class="science-strip">
+  <div class="sci-inner">
+    <div class="sci-left"><strong>Grounded in peer-reviewed science.</strong> Every gene–drug and gene–nutrient insight in iQnomics traces back to curated, publicly available pharmacogenomics evidence — not proprietary black boxes.</div>
+    <div class="sci-sources">
+      <span class="sci-badge"><i class="ti ti-flask" aria-hidden="true" style="font-size:13px;vertical-align:-2px;margin-right:5px"></i>PharmGKB</span>
+      <span class="sci-badge"><i class="ti ti-book" aria-hidden="true" style="font-size:13px;vertical-align:-2px;margin-right:5px"></i>CPIC Guidelines</span>
+      <span class="sci-badge"><i class="ti ti-dna-2" aria-hidden="true" style="font-size:13px;vertical-align:-2px;margin-right:5px"></i>SNP databases</span>
+    </div>
+  </div>
+</div>
+
+<div class="audience-section">
+  <div class="section-inner">
+    <div class="section-eyebrow">Who it's for</div>
+    <div class="section-h2">Built for everyone in the equation</div>
+    <div class="aud-grid">
+      <div class="aud-card">
+        <div class="aud-icon-wrap" style="background:#E1F5EE;border-color:#9FE1CB"><i class="ti ti-user" aria-hidden="true" style="color:#0F6E56;font-size:20px"></i></div>
+        <h3>Patients</h3>
+        <p>Finally understand why a medication didn't work, or why you react differently. Walk into your next appointment informed.</p>
+        <div class="aud-link" onclick="sendPrompt('How do I upload my DNA report to iQnomics?')">Learn more <i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+      </div>
+      <div class="aud-card">
+        <div class="aud-icon-wrap" style="background:#dceeff;border-color:#85B7EB"><i class="ti ti-stethoscope" aria-hidden="true" style="color:#185FA5;font-size:20px"></i></div>
+        <h3>Clinicians</h3>
+        <p>Get structured PGx context fast. Reduce trial-and-error for high-impact drug classes and bring personalised medicine into your practice.</p>
+        <div class="aud-link" onclick="sendPrompt('How does iQnomics help clinicians with pharmacogenomics?')">Learn more <i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+      </div>
+      <div class="aud-card">
+        <div class="aud-icon-wrap" style="background:#FAEEDA;border-color:#FAC775"><i class="ti ti-building-hospital" aria-hidden="true" style="color:#633806;font-size:20px"></i></div>
+        <h3>Health systems</h3>
+        <p>A prototype-grade integration point for PGx decision support. Evaluate, extend, and build towards clinical deployment at your own pace.</p>
+        <div class="aud-link" onclick="sendPrompt('How can health systems integrate iQnomics?')">Learn more <i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-section">
+  <div class="cta-card">
+    <div class="cta-ring"></div>
+    <div class="cta-ring2"></div>
+    <div class="eyebrow" style="background:rgba(29,158,117,0.15);border-color:#1D9E75;color:#9FE1CB;margin-bottom:1.25rem">Early access — free for first 500 users</div>
+    <h2>Your genes have been waiting to speak.</h2>
+    <p>Join the iQnomics waitlist and be the first to experience personalised genomic intelligence — for your medication, your nutrition, your life.</p>
+    <div class="input-row">
+      <input class="email-input" type="email" placeholder="your@email.com" aria-label="Email address for early access waitlist"/>
+      <button class="btn-cta-primary">Join waitlist</button>
+    </div>
+    <div class="cta-btns">
+      <button class="btn-cta-ghost" onclick="sendPrompt('What genetic file formats does iQnomics support?')">Talk to the team ↗</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <div class="footer-brand-icon"><i class="ti ti-dna-2" style="color:#fff;font-size:12px" aria-hidden="true"></i></div>
+    <span style="font-weight:500;color:#04342C">iQnomics</span>
+    <span class="footer-copy">© 2025</span>
+  </div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Science</a>
+    <a href="#">Docs</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+</div>
