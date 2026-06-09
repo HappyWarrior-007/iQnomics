@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   User, FlaskConical, Loader2, Dna, Pill, Salad,
-  ChevronDown, ChevronUp, CheckCircle2, Circle, Sparkles, RotateCcw
+  ChevronDown, ChevronUp, CheckCircle2, Circle, Sparkles, RotateCcw, AlertCircle
 } from 'lucide-react'
 import { clsx } from 'clsx'
 import type { AnalysisRequest, AnalysisResult, AnalysisStep, GeneVariant, Medication } from '../types'
@@ -25,21 +25,23 @@ interface TileProps {
 function BentoTile({ icon, title, subtitle, badge, borderColor, defaultOpen = true, children }: TileProps) {
   const [open, setOpen] = useState(defaultOpen)
   return (
-    <div className={clsx('rounded-2xl border bg-white overflow-hidden flex flex-col', borderColor)}>
+    <motion.div 
+      layout
+      className={clsx('rounded-2xl border bg-white overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow', borderColor)}>
       <button
         onClick={() => setOpen(o => !o)}
-        className="flex items-center justify-between gap-3 px-5 py-4 w-full text-left hover:bg-surface/60 transition-colors"
+        className="flex items-center justify-between gap-3 px-6 py-5 w-full text-left hover:bg-surface/40 transition-colors"
       >
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-4 min-w-0 flex-1">
           <div className="shrink-0">{icon}</div>
-          <div className="min-w-0">
-            <p className="font-medium text-ink text-[13px] leading-tight">{title}</p>
-            <p className="text-[11px] text-ink-subtle truncate mt-0.5">{subtitle}</p>
+          <div className="min-w-0 flex-1">
+            <p className="font-semibold text-ink text-[14px] leading-tight">{title}</p>
+            <p className="text-[12px] text-ink-subtle truncate mt-1">{subtitle}</p>
           </div>
         </div>
-        <div className="flex items-center gap-2 shrink-0">
-          {badge}
-          {open ? <ChevronUp className="w-4 h-4 text-ink-subtle" /> : <ChevronDown className="w-4 h-4 text-ink-subtle" />}
+        <div className="flex items-center gap-3 shrink-0">
+          {badge && <div className="shrink-0">{badge}</div>}
+          {open ? <ChevronUp className="w-4 h-4 text-ink-muted" /> : <ChevronDown className="w-4 h-4 text-ink-muted" />}
         </div>
       </button>
       <AnimatePresence initial={false}>
@@ -47,13 +49,13 @@ function BentoTile({ icon, title, subtitle, badge, borderColor, defaultOpen = tr
           <motion.div
             initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2, ease: 'easeInOut' }}
-            className="overflow-hidden"
+            className="overflow-hidden border-t border-surface-border"
           >
-            <div className="px-5 pb-5 pt-1">{children}</div>
+            <div className="px-6 pb-6 pt-5">{children}</div>
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   )
 }
 
@@ -65,10 +67,10 @@ function ReadinessDot({ ok }: { ok: boolean }) {
 
 function CountBadge({ n, color }: { n: number; color: string }) {
   if (n === 0) return null
-  return <span className={clsx('text-[11px] font-bold px-2 py-0.5 rounded-full tabular-nums', color)}>{n}</span>
+  return <span className={clsx('text-[11px] font-bold px-2.5 py-1 rounded-lg tabular-nums', color)}>{n}</span>
 }
 
-/* ═══════════════════════════════════════════════════════════════════════
+/* ════════════════════════════════════════════════════════════════════════
    Page
 ════════════════════════════════════════════════════════════════════════ */
 export default function AnalyzePage() {
@@ -127,15 +129,15 @@ export default function AnalyzePage() {
   /* running / done */
   if (step !== 'idle' && step !== 'error') {
     return (
-      <div className="max-w-3xl mx-auto space-y-6">
+      <div className="max-w-4xl mx-auto space-y-6 py-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-[22px] font-medium text-ink tracking-tight">Running Analysis</h1>
-            <p className="text-ink-muted text-[13px] mt-1">Querying CPIC · PharmGKB · GWAS Catalog · ClinVar</p>
+            <h1 className="text-[24px] font-semibold text-ink tracking-tight">Running Analysis</h1>
+            <p className="text-ink-muted text-[13px] mt-1.5">Querying CPIC · PharmGKB · GWAS Catalog · ClinVar</p>
           </div>
           {step === 'done' && (
             <button onClick={handleReset} className="btn-secondary flex items-center gap-2">
-              <RotateCcw className="w-3.5 h-3.5" /> New Analysis
+              <RotateCcw className="w-4 h-4" /> New Analysis
             </button>
           )}
         </div>
@@ -146,46 +148,66 @@ export default function AnalyzePage() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto">
-      <div className="mb-6">
-        <h1 className="text-[26px] font-medium text-ink tracking-tight">Genomic Analysis</h1>
-        <p className="text-ink-muted mt-1 text-[13px]">
-          Fill in the three sections below, then run analysis to receive personalised PGx and nutrition reports.
-        </p>
-      </div>
+    <div className="py-6 min-h-screen">
+      <div className="max-w-6xl mx-auto">
+        {/* Header Section */}
+        <div className="mb-8">
+          <div className="flex items-start justify-between gap-6 mb-6">
+            <div className="flex-1">
+              <h1 className="text-[32px] font-semibold text-ink tracking-tight">Genomic Analysis</h1>
+              <p className="text-ink-muted mt-2 text-[14px] leading-relaxed">
+                Enter your patient details, genetic variants, medications, and nutrition focus areas. We'll analyze your data against CPIC guidelines and generate personalized pharmacogenomics and nutrigenomics reports.
+              </p>
+            </div>
+          </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          {/* Progress indicator */}
+          <div className="flex gap-8 items-center">
+            <div className="flex items-center gap-3">
+              <div className={clsx('w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-bold', hasPatient ? 'bg-brand-400 text-white' : 'bg-surface-border text-ink-muted')}>
+                1
+              </div>
+              <span className={clsx('text-[12px] font-medium', hasPatient ? 'text-brand-600' : 'text-ink-muted')}>Patient Info</span>
+            </div>
+            <div className={clsx('h-0.5 flex-1', hasPatient ? 'bg-brand-400' : 'bg-surface-border')}></div>
+            <div className="flex items-center gap-3">
+              <div className={clsx('w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-bold', hasGenes ? 'bg-brand-400 text-white' : 'bg-surface-border text-ink-muted')}>
+                2
+              </div>
+              <span className={clsx('text-[12px] font-medium', hasGenes ? 'text-brand-600' : 'text-ink-muted')}>Genetics</span>
+            </div>
+            <div className={clsx('h-0.5 flex-1', hasGenes ? 'bg-brand-400' : 'bg-surface-border')}></div>
+            <div className="flex items-center gap-3">
+              <div className={clsx('w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-bold', (hasMeds || hasDiet) ? 'bg-brand-400 text-white' : 'bg-surface-border text-ink-muted')}>
+                3
+              </div>
+              <span className={clsx('text-[12px] font-medium', (hasMeds || hasDiet) ? 'text-brand-600' : 'text-ink-muted')}>Meds/Diet</span>
+            </div>
+          </div>
+        </div>
 
-        {/* Patient profile */}
-        <div className="lg:col-span-12">
-          <div className="rounded-2xl border border-surface-border bg-white overflow-hidden">
-            <div className="px-5 py-4 flex items-center justify-between border-b border-surface-border">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-surface border border-surface-border flex items-center justify-center">
-                  <User className="w-4 h-4 text-ink-muted" />
+        {/* Main form grid */}
+        <div className="space-y-6">
+
+          {/* Patient Profile - Full width */}
+          <motion.div layout className="rounded-2xl border border-surface-border bg-white overflow-hidden shadow-sm">
+            <div className="px-6 py-5 flex items-center justify-between border-b border-surface-border bg-surface/30">
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-xl bg-brand-100 border border-brand-200 flex items-center justify-center">
+                  <User className="w-5 h-5 text-brand-600" />
                 </div>
                 <div>
-                  <p className="font-medium text-ink text-[13px]">Patient Profile</p>
-                  <p className="text-[11px] text-ink-subtle">Used to personalise both reports</p>
+                  <p className="font-semibold text-ink text-[14px]">Step 1: Patient Profile</p>
+                  <p className="text-[12px] text-ink-subtle mt-0.5">Used to personalize both clinical and patient reports</p>
                 </div>
               </div>
               <div className="hidden sm:flex items-center gap-4 text-[12px] text-ink-subtle">
-                {[
-                  { label: 'Patient', ok: hasPatient },
-                  { label: 'Genes',   ok: hasGenes },
-                  { label: 'Medications', ok: hasMeds },
-                  { label: 'Diet',    ok: hasDiet },
-                ].map(({ label, ok }, i, arr) => (
-                  <React.Fragment key={label}>
-                    <span className="flex items-center gap-1.5">
-                      <ReadinessDot ok={ok} />{label}
-                    </span>
-                    {i < arr.length - 1 && <span className="text-surface-border">·</span>}
-                  </React.Fragment>
-                ))}
+                <span className="flex items-center gap-1.5">
+                  <ReadinessDot ok={hasPatient} />Patient Info
+                </span>
               </div>
             </div>
-            <div className="px-5 py-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="px-6 py-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
               <div>
                 <label className="label">Full Name *</label>
                 <input className="input" placeholder="e.g. Jane Smith" value={patientName} onChange={e => setPatientName(e.target.value)} />
@@ -203,88 +225,131 @@ export default function AnalyzePage() {
                 </select>
               </div>
             </div>
+          </motion.div>
+
+          {/* Genes + Meds + Diet Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Genes - Takes 2 columns on desktop */}
+            <div className="lg:col-span-2 flex flex-col gap-4">
+              <BentoTile
+                id="genes" borderColor="border-brand-200"
+                icon={<div className="w-10 h-10 rounded-xl bg-brand-100 border border-brand-200 flex items-center justify-center"><Dna className="w-5 h-5 text-brand-600" /></div>}
+                title="Step 2: Genetic Variants"
+                subtitle={`${geneCount > 0 ? `${geneCount} variant${geneCount !== 1 ? 's' : ''} added` : 'Genes, diplotypes, rsIDs, phenotypes'}`}
+                badge={<CountBadge n={geneCount} color="bg-brand-100 text-brand-700 border border-brand-200" />}
+                defaultOpen={true}
+              >
+                <GeneticInputSection variants={variants} onChange={setVariants} rawText={rawGeneticText} onRawTextChange={setRawGeneticText} />
+              </BentoTile>
+            </div>
+
+            {/* Meds + Diet - Stacked on desktop */}
+            <div className="flex flex-col gap-4">
+              <BentoTile
+                id="meds" borderColor="border-surface-border"
+                icon={<div className="w-10 h-10 rounded-xl bg-blue-100 border border-blue-200 flex items-center justify-center"><Pill className="w-5 h-5 text-blue-600" /></div>}
+                title="Step 3a: Medications"
+                subtitle={`${medCount > 0 ? `${medCount} drug${medCount !== 1 ? 's' : ''} added` : 'PGx-relevant drugs'}`}
+                badge={<CountBadge n={medCount} color="bg-blue-100 text-blue-700 border border-blue-200" />}
+                defaultOpen={true}
+              >
+                <MedicationSection medications={medications} onChange={setMedications} />
+              </BentoTile>
+
+              <BentoTile
+                id="diet" borderColor="border-surface-border"
+                icon={<div className="w-10 h-10 rounded-xl bg-amber-100 border border-amber-200 flex items-center justify-center"><Salad className="w-5 h-5 text-amber-600" /></div>}
+                title="Step 3b: Nutrition Focus"
+                subtitle={`${dietFocus.length > 0 ? `${dietFocus.length} area${dietFocus.length !== 1 ? 's' : ''} selected` : 'Dietary areas to analyse'}`}
+                badge={dietFocus.length > 0 ? <CountBadge n={dietFocus.length} color="bg-amber-100 text-amber-700 border border-amber-200" /> : undefined}
+                defaultOpen={true}
+              >
+                <DietFocusSection selected={dietFocus} onChange={setDietFocus} />
+              </BentoTile>
+            </div>
           </div>
-        </div>
 
-        {/* Genes */}
-        <div className="lg:col-span-7 flex flex-col gap-4">
-          <BentoTile
-            id="genes" borderColor="border-brand-200"
-            icon={<div className="w-8 h-8 rounded-xl bg-brand-100 border border-brand-200 flex items-center justify-center"><Dna className="w-4 h-4 text-brand-600" /></div>}
-            title="Genetic Variants" subtitle="Genes, diplotypes, rsIDs, phenotypes"
-            badge={<CountBadge n={geneCount} color="bg-brand-100 text-brand-700 border border-brand-200" />}
-          >
-            <GeneticInputSection variants={variants} onChange={setVariants} rawText={rawGeneticText} onRawTextChange={setRawGeneticText} />
-          </BentoTile>
-        </div>
-
-        {/* Meds + Diet */}
-        <div className="lg:col-span-5 flex flex-col gap-4">
-          <BentoTile
-            id="meds" borderColor="border-surface-border"
-            icon={<div className="w-8 h-8 rounded-xl bg-surface border border-surface-border flex items-center justify-center"><Pill className="w-4 h-4 text-ink-muted" /></div>}
-            title="Medications" subtitle="Drugs to assess for PGx interactions"
-            badge={<CountBadge n={medCount} color="bg-surface text-ink-muted border border-surface-border" />}
-          >
-            <MedicationSection medications={medications} onChange={setMedications} />
-          </BentoTile>
-
-          <BentoTile
-            id="diet" borderColor="border-surface-border"
-            icon={<div className="w-8 h-8 rounded-xl bg-surface border border-surface-border flex items-center justify-center"><Salad className="w-4 h-4 text-ink-muted" /></div>}
-            title="Nutrition Focus" subtitle="Dietary areas to analyse genetically"
-            badge={dietFocus.length > 0 ? <CountBadge n={dietFocus.length} color="bg-surface text-ink-muted border border-surface-border" /> : undefined}
-          >
-            <DietFocusSection selected={dietFocus} onChange={setDietFocus} />
-          </BentoTile>
-        </div>
-      </div>
-
-      {/* Sticky run bar */}
-      <div className="sticky bottom-4 mt-6 z-40">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-          className={clsx(
-            'rounded-2xl border px-5 py-4 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-colors duration-300',
-            canSubmit ? 'bg-white border-brand-300 shadow-lg shadow-brand-400/10' : 'bg-white border-surface-border'
+          {/* Completion checklist */}
+          {!canSubmit && (
+            <motion.div 
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="rounded-xl border border-amber-200 bg-amber-50 p-4 flex gap-3"
+            >
+              <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+              <div>
+                <p className="text-[13px] font-semibold text-amber-900">Missing required information:</p>
+                <div className="mt-2 space-y-1">
+                  {!hasPatient && <p className="text-[12px] text-amber-800 flex items-center gap-2"><Circle className="w-2 h-2" /> Patient name is required</p>}
+                  {!hasGenes && <p className="text-[12px] text-amber-800 flex items-center gap-2"><Circle className="w-2 h-2" /> Add at least one genetic variant</p>}
+                  {!hasMeds && !hasDiet && <p className="text-[12px] text-amber-800 flex items-center gap-2"><Circle className="w-2 h-2" /> Select medications or nutrition areas</p>}
+                </div>
+              </div>
+            </motion.div>
           )}
-        >
-          <div className="flex flex-wrap gap-x-5 gap-y-1.5">
-            {[
-              { label: 'Patient name',                              ok: hasPatient },
-              { label: `Genes${geneCount ? ` (${geneCount})` : ''}`, ok: hasGenes },
-              { label: `Medications${medCount ? ` (${medCount})` : ''}`, ok: hasMeds },
-              { label: `Diet areas${dietFocus.length ? ` (${dietFocus.length})` : ''}`, ok: hasDiet },
-            ].map(({ label, ok }) => (
-              <span key={label} className={clsx('flex items-center gap-1.5 text-[12px] font-medium transition-colors', ok ? 'text-brand-600' : 'text-ink-subtle')}>
-                {ok ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Circle className="w-3.5 h-3.5" />}
-                {label}
-              </span>
-            ))}
-          </div>
+        </div>
 
-          <button
-            onClick={handleAnalyze} disabled={!canSubmit}
+        {/* Sticky run bar */}
+        <div className="sticky bottom-4 mt-8 z-40">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
             className={clsx(
-              'flex items-center gap-2.5 font-medium px-7 py-3 rounded-full text-[13px] transition-all duration-200 shrink-0 whitespace-nowrap',
-              canSubmit
-                ? 'bg-brand-400 hover:bg-brand-600 text-white shadow-sm'
-                : 'bg-surface text-ink-subtle cursor-not-allowed border border-surface-border'
+              'rounded-2xl border px-6 py-4 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 transition-all duration-300 shadow-lg',
+              canSubmit 
+                ? 'bg-white border-brand-300 shadow-brand-400/20' 
+                : 'bg-white border-surface-border'
             )}
           >
-            {canSubmit ? <Sparkles className="w-4 h-4" /> : <Loader2 className="w-4 h-4 opacity-40" />}
-            Run Genomic Analysis
-          </button>
-        </motion.div>
-      </div>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 flex-1">
+              {[
+                { label: 'Patient name',                              ok: hasPatient },
+                { label: `Genes${geneCount ? ` (${geneCount})` : ''}`, ok: hasGenes },
+                { label: `Medications${medCount ? ` (${medCount})` : ''}`, ok: hasMeds },
+                { label: `Diet${dietFocus.length ? ` (${dietFocus.length})` : ''}`, ok: hasDiet },
+              ].map(({ label, ok }) => (
+                <span key={label} className={clsx('flex items-center gap-1.5 text-[12px] font-medium transition-colors', ok ? 'text-brand-600' : 'text-ink-subtle')}>
+                  {ok ? <CheckCircle2 className="w-4 h-4" /> : <Circle className="w-4 h-4" />}
+                  {label}
+                </span>
+              ))}
+            </div>
 
-      {step === 'error' && (
-        <div className="mt-4 text-center">
-          <button onClick={handleReset} className="btn-secondary flex items-center gap-2 mx-auto">
-            <RotateCcw className="w-3.5 h-3.5" /> Reset and try again
-          </button>
+            <button
+              onClick={handleAnalyze} disabled={!canSubmit}
+              className={clsx(
+                'flex items-center gap-3 font-semibold px-8 py-3 rounded-xl text-[14px] transition-all duration-200 shrink-0 whitespace-nowrap',
+                canSubmit
+                  ? 'bg-brand-400 hover:bg-brand-600 text-white shadow-sm hover:shadow-md'
+                  : 'bg-surface text-ink-subtle cursor-not-allowed border border-surface-border'
+              )}
+            >
+              {!canSubmit ? (
+                <>
+                  <AlertCircle className="w-5 h-5" />
+                  Complete to Analyze
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-5 h-5" />
+                  Run Analysis
+                </>
+              )}
+            </button>
+          </motion.div>
         </div>
-      )}
+
+        {step === 'error' && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="mt-6 text-center"
+          >
+            <button onClick={handleReset} className="btn-secondary flex items-center gap-2 mx-auto">
+              <RotateCcw className="w-4 h-4" /> Reset and try again
+            </button>
+          </motion.div>
+        )}
+      </div>
     </div>
   )
 }
